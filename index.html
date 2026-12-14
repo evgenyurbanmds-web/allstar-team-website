@@ -151,6 +151,7 @@ nav.main a:hover{color:var(--blue)}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .form-ok{display:none;background:#e9f9f1;border:1.5px solid var(--green);color:#0d5c39;border-radius:12px;padding:18px;font-weight:600}
 .form-err{display:none;background:#fdecec;border:1.5px solid #d9534f;color:#7a1f1c;border-radius:12px;padding:14px;margin-top:14px;font-size:.94rem}
+.form-hint{font-size:.85rem;color:var(--muted);margin:6px 0 2px}
 .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
 /* footer */
 footer{background:var(--navy);color:#dbe6f2;padding:42px 0 90px}
@@ -208,14 +209,14 @@ gtag('config', 'G-WY7DGFXVQ6');
       <p class="lead">Professional deep extraction cleaning — from dirty to fresh. We come to your home or office, so your sofa never has to leave the house.</p>
       <div class="cta-row">
         <a class="btn btn-call" href="tel:+16196495083">☎ (619) 649-5083</a>
-        <a class="btn btn-ghost" href="sms:+16196495083?&amp;body=Hi!%20Here%27s%20a%20photo%20of%20my%20furniture%20%E2%80%94%20what%27s%20the%20exact%20price%20to%20clean%20it%3F">📸 Text a Photo — Exact Price</a>
+        <a class="btn btn-ghost" href="sms:+16196495083?&amp;body=Hi!%20Here%27s%20a%20photo%20of%20my%20furniture%20%E2%80%94%20what%27s%20the%20exact%20price%20to%20clean%20it%3F%20My%20neighborhood%3A%20">📸 Text a Photo — Exact Price</a>
       </div>
-      <p class="phones-note">Call or text for a free quote — tell us what you need cleaned and where you are.</p>
-      <p class="sms-consent" style="font-size:12px;opacity:.75;max-width:520px">By texting Allstar Upholstery Cleaning, you agree to receive text messages about your price quote and booking. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. <a href="https://www.quo.com/policies/ORW38f14sq" target="_blank" rel="noopener">Privacy Policy</a></</p
+      <p class="phones-note">Call or text for a free quote — tell us what you need cleaned and your neighborhood.</p>
+      <p class="sms-consent" style="font-size:12px;opacity:.75;max-width:520px">By texting Allstar Upholstery Cleaning, you agree to receive text messages about your price quote and booking. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. <a href="https://www.quo.com/policies/ORW38f14sq" target="_blank" rel="noopener">Privacy Policy</a></p>
       <a class="rating-badge" id="gr-badge" href="https://www.google.com/maps/search/?api=1&amp;query=Allstar+Upholstery+Cleaning,+11552+Crowned+Sparrow+Ln,+Tampa,+FL+33626" target="_blank" rel="noopener"><span class="stars">★★★★★</span><span class="rb-text">5.0 · <span id="gr-badge-count">40</span> reviews on Google — all 5 stars</span></a>
     </div>
     <div class="hero-photo">
-      <img src="images/hero.jpg" alt="Allstar technician deep-cleaning a sofa with a professional extraction machine" width="1200" height="900" fetchpriori
+      <img src="images/hero.jpg" alt="Allstar technician deep-cleaning a sofa with a professional extraction machine" width="1200" height="900" fetchpriority="high">
     </div>
   </div>
 </section>
@@ -420,6 +421,9 @@ gtag('config', 'G-WY7DGFXVQ6');
             </select>
           </div>
         </div>
+        <label for="f-area">Your neighborhood *</label>
+        <input id="f-area" name="neighborhood" type="text" required placeholder="e.g. Westchase, Citrus Park, Carrollwood, South Tampa…">
+        <p class="form-hint">Your neighborhood helps us give you an exact price — the price and the soonest available day depend on your area and our schedule there.</p>
         <label for="f-msg">Tell us more (optional)</label>
         <textarea id="f-msg" name="message" rows="4" placeholder="e.g. Light gray sectional, dog stains on two cushions, need it done this week…"></textarea>
         <label for="f-photo">Photo of your furniture (recommended)</label>
@@ -428,7 +432,7 @@ gtag('config', 'G-WY7DGFXVQ6');
 
         <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
           <button class="btn btn-blue" type="submit" id="send-btn">Send Request</button>
-          <a class="btn btn-ghost" href="sms:+16196495083?&amp;body=Hi!%20Here%27s%20a%20photo%20of%20my%20furniture%20%E2%80%94%20what%27s%20the%20exact%20price%20to%20clean%20it%3F">📸 Or Text Us a Photo Instead</a>
+          <a class="btn btn-ghost" href="sms:+16196495083?&amp;body=Hi!%20Here%27s%20a%20photo%20of%20my%20furniture%20%E2%80%94%20what%27s%20the%20exact%20price%20to%20clean%20it%3F%20My%20neighborhood%3A%20">📸 Or Text Us a Photo Instead</a>
         </div>
         <div class="form-err" id="form-err">Something went wrong sending the form. Please call us at <a href="tel:+16196495083">(619) 649-5083</a> or text us — we’ll take care of you right away.</div>
       </form>
