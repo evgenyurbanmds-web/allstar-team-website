@@ -1,10 +1,16 @@
 {
  "name": "Allstar Upholstery Cleaning",
  "rating": 5,
- "count": 47,
+ "count": 48,
  "mapsUri": "https://maps.google.com/?cid=13596064721864815775&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
- "fetched_at": "2026-12-10T01:34:45.832848+00:00",
+ "fetched_at": "2026-12-15T08:46:44.208686+00:00",
  "reviews": [
+  {
+   "author": "Skye Pennebaker",
+   "rating": 5,
+   "when": "a week ago",
+   "text": "Marina did an absolutely fantastic job! She arrived right on time, exactly when she said she would. I had pulled my couches away from the wall beforehand to make sure everything was ready. I specifically asked her to clean just the frame of my white couch since the cushions have removable covers, and she did a wonderful job. I’ve had this couch for five and a half years, and I am so impressed with how great it looks after just about an hour of cleaning. I am very, very happy with the results and would definitely recommend her to anyone looking for upholstery cleaning. Excellent service!"
+  },
   {
    "author": "JANE CROSKEY",
    "rating": 5,
@@ -20,7 +26,7 @@
   {
    "author": "Ellen Antle",
    "rating": 5,
-   "when": "a week ago",
+   "when": "2 weeks ago",
    "text": "Excellent service with cleaning my sofa! Website was very easy to navigate and returned my message, with a quote in a very short time.\nSet up an appointment and arrived on time, with all professional cleaning equipment. Extra care and effort put into the cleaning, and extremely pleased with the outcome!\nWould highly recommend and would definitely use this company again!!"
   },
   {
@@ -28,12 +34,6 @@
    "rating": 5,
    "when": "a month ago",
    "text": "Amazing! Our couches look SO good and back to their brand new feeling after our dogs took them over for a few months. Job well done."
-  },
-  {
-   "author": "Ezmariyah Jesel",
-   "rating": 5,
-   "when": "5 months ago",
-   "text": "Great job cleaning the couch for a good price and even offered to clean my chairs. Was timely and very professional! Would definitely hire again for future cleanings"
   }
  ]
 }
