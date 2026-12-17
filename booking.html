@@ -109,8 +109,8 @@ footer .small{color:#8ba3c4;font-size:.88rem;margin-top:18px}
 footer .services{margin-top:6px;line-height:1.7}
 /* sticky mobile bar */
 .mobile-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(13,47,98,.12);padding:8px;gap:8px}
-.mobile-bar a{flex:1}
-.mobile-bar .btn{padding:10px 4px;font-size:.95rem}
+.mobile-bar a{flex:1;display:flex;min-width:0}
+.mobile-bar .btn{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;padding:10px 2px;font-size:.86rem;line-height:1.15;text-align:center}
 @media (max-width:640px){
   .items,.form-row{grid-template-columns:1fr}
   h1{font-size:1.7rem}
@@ -424,6 +424,7 @@ gtag('config', 'G-WY7DGFXVQ6');
   <a class="btn btn-call" href="tel:+16196495083">☎ Call</a>
   <a class="btn btn-ghost" href="sms:+16196495083">✉ Text</a>
   <a class="btn btn-wa" href="https://wa.me/16196495083" target="_blank" rel="noopener">💬 WhatsApp</a>
+  <a class="btn btn-blue" href="#booking-form">📅 Book Online</a>
 </div>
 
 <script>
