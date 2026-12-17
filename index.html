@@ -484,29 +484,8 @@ gtag('config', 'G-WY7DGFXVQ6');
 (function(){
   var form = document.getElementById('quote-form');
   var btn = document.getElementById('send-btn');
-  var ok = document.getElementById('form-ok');
-  var err = document.getElementById('form-err');
-  var btnText = btn.textContent;
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var honey = form.querySelector('[name="_honey"]');
-    if (honey && honey.value) return;
+  form.addEventListener('submit', function(){
     btn.disabled = true; btn.textContent = 'Sending…';
-    if (err) err.style.display = 'none';
-    fetch('https://formsubmit.co/ajax/allstarupholsterycleaning@gmail.com', {
-      method: 'POST',
-      body: new FormData(form)
-    }).then(function(r){
-      if (!r.ok) throw new Error('send failed');
-      return r.json();
-    }).then(function(){
-      form.style.display = 'none';
-      if (ok) ok.style.display = 'block';
-      if (typeof gtag === 'function') gtag('event', 'generate_lead', { method: 'quote_form' });
-    }).catch(function(){
-      btn.disabled = false; btn.textContent = btnText;
-      if (err) err.style.display = 'block';
-    });
   });
 })();
 </script>
