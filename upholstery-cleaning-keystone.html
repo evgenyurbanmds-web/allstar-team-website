@@ -46,6 +46,16 @@ nav.main a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95re
 .hero .kicker{color:var(--blue);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.82rem}
 .hero p.lead{font-size:1.1rem;max-width:38em}
 .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 6px}
+.cta-stack{margin:20px 0 8px;max-width:520px}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-block{display:block}
+.cta-pair{display:flex;gap:10px;margin-top:10px}
+.cta-pair .btn{flex:1;padding-left:6px;padding-right:6px}
+.btn-wa-o{background:#fff;color:#0b6b3a;border:2px solid var(--green)}
+.call-line{margin-top:12px;color:var(--muted);font-size:.98rem}
+.call-line a{color:var(--navy);font-weight:700;text-decoration:none}
+.cta-pair .btn{display:flex;align-items:center;justify-content:center}
+.book-sub{display:block;font-size:.85rem;font-weight:600;opacity:.88;margin-top:2px}
 .rating-badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:600;font-size:.93rem;box-shadow:0 2px 8px rgba(13,47,98,.07);margin-top:14px}
 .stars{color:var(--orange);letter-spacing:.08em}
 .local p{margin-bottom:1em;max-width:46em}
@@ -110,9 +120,13 @@ gtag('config', 'G-WY7DGFXVQ6');
     <div class="kicker">Allstar Team · Upholstery Cleaning</div>
     <h1>Upholstery Cleaning in Keystone, FL</h1>
     <p class="lead">Professional deep extraction cleaning for sofas, sectionals, mattresses and area rugs — done right in your Keystone home. From dirty to fresh, without moving a single piece of furniture out the door.</p>
-    <div class="cta-row">
-      <a class="btn btn-call" href="tel:+16196495083">☎ (619) 649-5083</a>
-      <a class="btn btn-ghost" href="sms:+16196495083?&amp;body=Hi!%20Here%27s%20a%20photo%20of%20my%20furniture%20%E2%80%94%20what%27s%20the%20exact%20price%20to%20clean%20it%3F">📸 Text a Photo — Exact Price</a>
+    <div class="cta-stack">
+      <a class="btn btn-navy btn-block" href="https://allstarteam.us/booking.html">📅 Book Online<span class="book-sub">10% off when you book today</span></a>
+      <div class="cta-pair">
+        <a class="btn btn-ghost" href="sms:+16196495083?&amp;body=Hi!%20Here%27s%20a%20photo%20of%20my%20furniture%20%E2%80%94%20what%27s%20the%20exact%20price%20to%20clean%20it%3F%20My%20ZIP%20code%3A%20">📸 Text a Photo — Exact Price</a>
+        <a class="btn btn-wa-o" href="https://wa.me/16196495083?text=Hi!%20Here%27s%20a%20photo%20of%20my%20furniture%20%E2%80%94%20what%27s%20the%20exact%20price%20to%20clean%20it%3F%20My%20ZIP%20code%3A%20" target="_blank" rel="noopener">💬 WhatsApp</a>
+      </div>
+      <p class="call-line">or call <a href="tel:+16196495083">☎ (619) 649-5083</a></p>
     </div>
     <div class="rating-badge"><span class="stars">★★★★★</span> 5.0 · 42 reviews on Google — all 5 stars</div>
   </div>
