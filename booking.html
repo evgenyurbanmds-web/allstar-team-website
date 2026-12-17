@@ -492,13 +492,6 @@ gtag('config', 'G-WY7DGFXVQ6');
       updateSummary();
       return;
     }
-    var card = e.target.closest('.item');
-    if (card && e.target.tagName !== 'INPUT'){
-      var cb = card.querySelector('.item-check');
-      cb.checked = !cb.checked;
-      syncCard(card);
-      updateSummary();
-    }
   });
   itemsBox.addEventListener('change', function(e){
     if (e.target.classList.contains('item-check')){
