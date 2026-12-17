@@ -496,38 +496,76 @@ gtag('config', 'G-WY7DGFXVQ6');
 (function(){
   var form = document.getElementById('quote-form');
   var btn = document.getElementById('send-btn');
+
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwUtHQSo3qaDfr3G5iMB6wDXvdfPwmpJSVzcRPWvTtgRz-aFQH1x8kWQ0ZDU4S0Z3MvpQ/exec';
+  function epCompress(file){
+    return new Promise(function(resolve){
+      if (!/^image\//.test(file.type) || file.type === 'image/gif' || file.size < 900000) return resolve(file);
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function(){
+        try {
+          var max = 1600, w = img.naturalWidth, h = img.naturalHeight;
+          var scale = Math.min(1, max / Math.max(w, h));
+          var canvas = document.createElement('canvas');
+          canvas.width = Math.round(w * scale); canvas.height = Math.round(h * scale);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          URL.revokeObjectURL(url);
+          canvas.toBlob(function(blob){
+            resolve(blob && blob.size < file.size ? new File([blob], 'photo.jpg', { type: 'image/jpeg' }) : file);
+          }, 'image/jpeg', 0.82);
+        } catch (err) { resolve(file); }
+      };
+      img.onerror = function(){ resolve(file); };
+      img.src = url;
+    });
+  }
+  function epB64(file){
+    return new Promise(function(resolve, reject){
+      var r = new FileReader();
+      r.onload = function(){
+        var s = String(r.result);
+        resolve({ name: file.name || 'photo.jpg', type: file.type || 'image/jpeg', data: s.substring(s.indexOf(',') + 1) });
+      };
+      r.onerror = reject;
+      r.readAsDataURL(file);
+    });
+  }
+  function epHidden(form, name, value){
+    var i = document.createElement('input');
+    i.type = 'hidden'; i.name = name; i.value = value;
+    form.appendChild(i);
+  }
+  function epOrder(form){
+    var names = [];
+    Array.prototype.forEach.call(form.elements, function(el){ if (el.name && el.type !== 'file') names.push(el.name); });
+    epHidden(form, '_order', names.join(','));
+  }
   form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var honey = form.querySelector('[name="_honey"]');
+    if (honey && honey.value) { window.location = 'https://allstarteam.us/thanks.html'; return; }
+    if (btn.disabled) return;
     btn.disabled = true; btn.textContent = 'Sending…';
     var input = document.getElementById('f-photo');
     var file = input && input.files && input.files[0];
-    if (!file || file.size < 900000 || !/^image\//.test(file.type) || file.type === 'image/gif') return;
-    e.preventDefault();
-    btn.textContent = 'Preparing photo…';
-    var url = URL.createObjectURL(file);
-    var img = new Image();
-    img.onload = function(){
-      try {
-        var max = 1600, w = img.naturalWidth, h = img.naturalHeight;
-        var scale = Math.min(1, max / Math.max(w, h));
-        var canvas = document.createElement('canvas');
-        canvas.width = Math.round(w * scale); canvas.height = Math.round(h * scale);
-        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-        URL.revokeObjectURL(url);
-        canvas.toBlob(function(blob){
-          try {
-            if (blob && blob.size < file.size) {
-              var dt = new DataTransfer();
-              dt.items.add(new File([blob], 'photo.jpg', { type: 'image/jpeg' }));
-              input.files = dt.files;
-            }
-          } catch (err) {}
-          btn.textContent = 'Sending…';
-          form.submit();
-        }, 'image/jpeg', 0.82);
-      } catch (err) { btn.textContent = 'Sending…'; form.submit(); }
+    var done = function(){
+      epOrder(form);
+      form.action = ENDPOINT;
+      form.removeAttribute('enctype');
+      form.submit();
     };
-    img.onerror = function(){ btn.textContent = 'Sending…'; form.submit(); };
-    img.src = url;
+    if (!file) return done();
+    btn.textContent = 'Preparing photo…';
+    epCompress(file).then(epB64).then(function(f){
+      epHidden(form, 'photos_json', JSON.stringify([f]));
+      input.disabled = true;
+      btn.textContent = 'Sending…';
+      done();
+    }).catch(function(){
+      btn.textContent = 'Sending…';
+      form.submit();
+    });
   });
 })();
 </script>
