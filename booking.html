@@ -112,6 +112,13 @@ footer .services{margin-top:6px;line-height:1.7}
 .mobile-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(13,47,98,.12);padding:8px;gap:8px}
 .mobile-bar a{flex:1;display:flex;min-width:0}
 .mobile-bar .btn{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;padding:10px 2px;font-size:.86rem;line-height:1.15;text-align:center}
+.mobile-bar .btn-call{background:transparent;border:2px solid var(--orange);color:#b87700}
+.mobile-bar .btn-ghost{background:transparent;border:2px solid var(--navy);color:var(--navy)}
+.mobile-bar .btn-wa{background:transparent;border:2px solid #25d366;color:#128c4a}
+.mobile-bar .btn-blue{background:transparent;border:2px solid var(--blue);color:var(--blue)}
+.mobile-bar .btn{white-space:nowrap}
+.mobile-bar a:nth-child(3){flex:1.15}
+.mobile-bar a:nth-child(4){flex:1.35}
 @media (max-width:640px){
   .items,.form-row{grid-template-columns:1fr}
   h1{font-size:1.7rem}
@@ -414,10 +421,10 @@ gtag('config', 'G-WY7DGFXVQ6');
 </footer>
 
 <div class="mobile-bar">
-  <a class="btn btn-call" href="tel:+16196495083">☎ Call</a>
-  <a class="btn btn-ghost" href="sms:+16196495083">✉ Text</a>
-  <a class="btn btn-wa" href="https://wa.me/16196495083" target="_blank" rel="noopener">💬 WhatsApp</a>
-  <a class="btn btn-blue" href="#booking-form">📅 Book Online</a>
+  <a class="btn btn-call" href="tel:+16196495083">Call</a>
+  <a class="btn btn-ghost" href="sms:+16196495083">Text</a>
+  <a class="btn btn-wa" href="https://wa.me/16196495083" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn btn-blue" href="#booking-form">Book Online</a>
 </div>
 
 <script>
